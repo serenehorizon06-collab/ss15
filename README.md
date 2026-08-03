@@ -86,3 +86,16 @@ Refresh:
 ```
 
 Never use sample data in production.
+
+## Product Endpoints
+
+Public:
+
+- `GET /api/products`
+- `GET /api/products/{id}`
+
+Bearer access token required:
+
+- `POST /api/products` for `ADMIN` or `STAFF`
+- `PUT /api/products/{id}` for `ADMIN` or `STAFF`
+- `DELETE /api/products/{id}` for `ADMIN` or `STAFF`
