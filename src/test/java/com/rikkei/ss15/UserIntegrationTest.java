@@ -12,6 +12,7 @@ import com.rikkei.ss15.entity.User;
 import com.rikkei.ss15.repository.OrderItemRepository;
 import com.rikkei.ss15.repository.OrderRepository;
 import com.rikkei.ss15.repository.ProductRepository;
+import com.rikkei.ss15.repository.ReviewRepository;
 import com.rikkei.ss15.repository.UserRepository;
 import com.rikkei.ss15.security.JwtService;
 import java.util.Map;
@@ -49,6 +50,9 @@ class UserIntegrationTest {
     OrderItemRepository orderItemRepository;
 
     @Autowired
+    ReviewRepository reviewRepository;
+
+    @Autowired
     PasswordEncoder passwordEncoder;
 
     @Autowired
@@ -56,6 +60,7 @@ class UserIntegrationTest {
 
     @BeforeEach
     void setUp() {
+        reviewRepository.deleteAll();
         orderItemRepository.deleteAll();
         orderRepository.deleteAll();
         productRepository.deleteAll();

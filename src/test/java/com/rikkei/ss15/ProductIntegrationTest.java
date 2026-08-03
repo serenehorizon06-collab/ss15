@@ -14,6 +14,7 @@ import com.rikkei.ss15.entity.User;
 import com.rikkei.ss15.repository.ProductRepository;
 import com.rikkei.ss15.repository.OrderItemRepository;
 import com.rikkei.ss15.repository.OrderRepository;
+import com.rikkei.ss15.repository.ReviewRepository;
 import com.rikkei.ss15.repository.UserRepository;
 import com.rikkei.ss15.security.JwtService;
 import java.math.BigDecimal;
@@ -49,6 +50,9 @@ class ProductIntegrationTest {
     OrderItemRepository orderItemRepository;
 
     @Autowired
+    ReviewRepository reviewRepository;
+
+    @Autowired
     UserRepository userRepository;
 
     @Autowired
@@ -59,6 +63,7 @@ class ProductIntegrationTest {
 
     @BeforeEach
     void setUp() {
+        reviewRepository.deleteAll();
         orderItemRepository.deleteAll();
         orderRepository.deleteAll();
         productRepository.deleteAll();

@@ -136,3 +136,33 @@ Update role:
   "role": "STAFF"
 }
 ```
+
+## Review And Report Endpoints
+
+Public:
+
+- `GET /api/products/{id}/reviews`
+
+Bearer access token required:
+
+- `POST /api/reviews` for `CUSTOMER` with a completed purchase of the product
+- `GET /api/reports/revenue?type=month` for `ADMIN`
+
+Create review:
+
+```json
+{
+  "productId": 1,
+  "rating": 5,
+  "comment": "Great milk tea"
+}
+```
+
+Revenue response:
+
+```json
+{
+  "type": "month",
+  "totalRevenue": 1500000
+}
+```
