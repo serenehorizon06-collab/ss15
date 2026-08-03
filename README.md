@@ -99,3 +99,25 @@ Bearer access token required:
 - `POST /api/products` for `ADMIN` or `STAFF`
 - `PUT /api/products/{id}` for `ADMIN` or `STAFF`
 - `DELETE /api/products/{id}` for `ADMIN` or `STAFF`
+
+## Order Endpoints
+
+Bearer access token required:
+
+- `POST /api/orders` for `CUSTOMER`
+- `GET /api/orders/my` for `CUSTOMER`
+- `GET /api/orders` for `ADMIN` or `STAFF`
+- `PUT /api/orders/{id}/status` for `ADMIN` or `STAFF`
+
+Create order:
+
+```json
+{
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 2
+    }
+  ]
+}
+```
