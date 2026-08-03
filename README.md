@@ -121,3 +121,18 @@ Create order:
   ]
 }
 ```
+
+## User Endpoints
+
+Bearer access token required:
+
+- `GET /api/users/me` for any authenticated user
+- `PUT /api/users/{id}/role` for `ADMIN`
+
+Update role:
+
+```json
+{
+  "role": "STAFF"
+}
+```
